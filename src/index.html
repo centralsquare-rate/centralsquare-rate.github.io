@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Rate Board</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000427;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;background-size:100% 100%;color:#fff;font:bold 20.8px Verdana,"DejaVu Sans",Geneva,sans-serif}
+#stage>*{position:absolute}
+.logo{left:48px;top:16px;width:274px;height:166px}
+.d{top:51px;width:32px;height:83px}
+h1{left:276px;width:748px;top:31px;text-align:center;font:bold 41.7px/1.2 "Times New Roman",serif}
+.id{left:361px;width:693px;top:91px;text-align:center;color:#ff0;font:bold 18.6px/24px Calibri,Carlito,sans-serif;white-space:nowrap}
+h2{left:14px;width:1010px;top:1341px;text-align:center;font:bold 27px/34px "Times New Roman",serif;white-space:nowrap}
+h2 i{color:#ff0;font-family:Calibri,Carlito,sans-serif}
+table{border-collapse:collapse;table-layout:fixed}
+th{background:#e20613;border:4.7px solid #fff;font-weight:bold}
+td{border:4.7px solid #e20613;text-align:center;white-space:nowrap}
+#fx{left:35px;top:195px;width:988px}#fx th{height:57px}#fx td{height:45.2px}
+#rm{left:37px;top:1382px;width:985px}#rm{--z:1;cursor:pointer}#rm th{height:calc(40px*var(--z))}#rm td{height:calc(45px*var(--z));font-size:calc(21.5px*var(--z))}#rm img.npr{width:43px!important}
+td.c{text-align:left;position:relative;padding-left:13px}#rm td.c{padding-left:6px;font-size:calc(20.8px*var(--z))}
+td.c i{color:#ff0}
+td.c img{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:76px;height:34px}
+#rm td.c img{width:56px;height:calc(33px*var(--z))}
+#rm td pre{font:inherit;line-height:calc(29px*var(--z))}
+.ft{left:37px;width:985px;top:1876px;display:flex;justify-content:space-between;color:#ff0;font:bold 20.8px/28px Calibri,Carlito,sans-serif;white-space:nowrap}
+.bad{color:#ff8a3c}
+dialog{margin:auto;border:3px solid #e20613;border-radius:8px;background:#04124a;color:#fff;padding:24px;width:min(620px,94vw);max-height:94vh;overflow:auto;font:16px Verdana,"DejaVu Sans",sans-serif}
+dialog::backdrop{background:#000a}
+dialog b{display:block;font-size:20px;margin-bottom:6px}dialog p{line-height:1.5;margin-bottom:16px;font-size:14px}
+.rows{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;align-items:center}
+textarea{width:100%;font:bold 17px Verdana,"DejaVu Sans",sans-serif;padding:8px;border:1px solid #8fa3e8;border-radius:4px;resize:none;background:#fff;color:#000}
+.btn{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+button{font:bold 16px Verdana,sans-serif;padding:12px 24px;border:1px solid #fff;border-radius:4px;background:none;color:#fff;cursor:pointer}button[type=submit]{background:#e20613}
+#msg{color:#ff0;margin:12px 0 0}
+#warn{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);width:min(640px,92vw);background:#fff;color:#111;border:5px solid #e20613;border-radius:8px;padding:24px;font:17px/1.5 Verdana,sans-serif;overflow-wrap:anywhere}
+#warn[hidden]{display:none}#warn b{display:block;font-size:24px;color:#c00410;margin-bottom:8px}
+</style></head><body>
+<div id="stage">
+<img class="logo" data-img="logo" alt="Hasani Exchange">
+<img class="d" style="left:362px" data-img="dollar" alt=""><img class="d" style="left:1027px" data-img="dollar" alt="">
+<h1>EXCHANGE RATE</h1>
+<div class="id">* PLEASE PROVIDE YOUR IDENTIFICATION DURING THE TRANSACTION *<br>* SILA SEDIAKAN PENGENALAN DIRI SEMASA MELAKUKAN TRANSAKSI *</div>
+<table id="fx"><colgroup><col style="width:503px"><col style="width:117px"><col style="width:124px"><col style="width:116px"><col></colgroup><thead><tr><th>COUNTRY<th>RATE<th>UNIT<th>WE BUY<th>WE SELL</thead><tbody></tbody></table>
+<h2>REMITTANCE RATE / HARGA KIRIMAN <i>(SEND MONEY WITH IN 5 MINUTES)</i></h2>
+<table id="rm"><colgroup><col style="width:255px"><col></colgroup><thead><tr><th>COUNTRY<th>RATE</thead><tbody></tbody></table>
+<div class="ft"><span>*THE RATE IS SUBJECT TO CHANGE WITHOUT PRIOR NOTICE*</span><span id="upd"></span></div>
+</div>
+<div id="warn" role="alert" hidden><b></b><span></span></div>
+<dialog id="ed"><form><b>Ubah rate remittance</b><p>Tekan Enter untuk tambah baris kedua, contohnya untuk ACCOUNT dan PIN NO.</p><div class="rows"></div><p id="msg" role="alert"></p><div class="btn"><button type="button" id="batal">Batal</button><button type="submit">Simpan</button></div></form></dialog>
+<script>/*IMG*/</script>
+<script>/*APP*/</script>
+</body></html>
